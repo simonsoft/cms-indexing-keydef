@@ -268,6 +268,29 @@ public class HandlerKeydefTest {
 	}
 	
 	@Test
+	public void testXliffSourceAndTranslation() {
+		HandlerKeydefXliff handler = new HandlerKeydefXliff(sourceReader, tsf);
+		assertXliffKeydef(handler, "release", "Base label");
+		assertXliffKeydef(handler, "translation", "Svensk text");
+	}
+
+	private void assertXliffKeydef(HandlerKeydefXliff handler, String pathArea, String expectedText) {
+		IndexingItemProgress item = new IndexingItemStandalone("se/simonsoft/cms/indexing/keydef/labels.xlf");
+		IndexingDoc fields = item.getFields();
+		fields.addField("prop_cms.class", "keydefmap");
+		fields.addField("pathext", "xlf");
+		fields.addField("patharea", pathArea);
+		fields.addField("prop_keydefmap.prefix", "test-");
+
+		handler.handle(item);
+
+		String keydef = (String) fields.getFieldValue("tf_keydefmap");
+		assertNotNull(pathArea, keydef);
+		assertEquals(pathArea, "<keydef keys=\"test-group.label\"><topicmeta><keytext>" + expectedText
+				+ "</keytext></topicmeta></keydef>", keydef.trim());
+	}
+
+	@Test
 	public void testTika1() {
 		HandlerTransformTika handler = new HandlerTransformTika();
 

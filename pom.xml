@@ -3,7 +3,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	
 	<artifactId>cms-indexing-keydef</artifactId>
-	<version>0.5.2-SNAPSHOT</version>
+	<version>${revision}</version>
 	<packaging>jar</packaging>
 	
 	<name>${project.artifactId}-${project.version}</name>
@@ -12,7 +12,7 @@
 	<parent>
 		<groupId>se.simonsoft</groupId>
 		<artifactId>cms-maven-parent</artifactId>
-		<version>11.0.4</version>
+		<version>21.0-SNAPSHOT</version>
 		<relativePath/>
 	</parent>
 
@@ -24,17 +24,20 @@
 		</repository>	
 	</repositories>
 	
-	
+	<properties>
+		<revision>0.6-SNAPSHOT</revision>
+	</properties>
+
 	<dependencies>
 		<dependency>
 			<groupId>se.repos</groupId>
 			<artifactId>repos-indexing</artifactId>
-			<version>0.21.0</version>
+			<version>0.40-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>se.simonsoft</groupId>
 			<artifactId>cms-xmlsource</artifactId>
-			<version>0.22.1</version>
+			<version>0.40-SNAPSHOT</version>
 			<exclusions>
 				<exclusion>
 					<artifactId>jdom2</artifactId>
@@ -64,6 +67,22 @@
 			<artifactId>tika-xmp</artifactId>
 			<version>1.25</version>
 		</dependency>
+		<dependency>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+			<version>${jakarta-inject-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>${slf4j-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>${junit-version}</version>
+			<scope>test</scope>
+		</dependency>
 		<!-- logging backend for unit tests: log debug and above to console, no need for config file -->
 		<dependency>
 			<groupId>ch.qos.logback</groupId>
@@ -79,7 +98,7 @@
 				<groupId>com.mycila.maven-license-plugin</groupId>
 				<artifactId>maven-license-plugin</artifactId>
 				<configuration>
-					<excludes>
+					<excludes combine.children="append">
 						<exclude>**/*.txt</exclude>
 						<exclude>LICENSE</exclude>
 						<exclude>src/test/resources/**</exclude>

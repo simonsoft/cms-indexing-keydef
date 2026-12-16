@@ -22,7 +22,7 @@ import java.io.OutputStreamWriter;
 import java.util.Locale;
 import java.util.Set;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import javax.xml.transform.stream.StreamSource;
 
 import net.sf.saxon.s9api.BuildingContentHandler;

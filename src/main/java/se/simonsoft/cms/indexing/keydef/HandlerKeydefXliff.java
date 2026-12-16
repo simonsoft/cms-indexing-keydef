@@ -20,7 +20,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.util.Set;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import javax.xml.transform.stream.StreamSource;
 
 import org.slf4j.Logger;

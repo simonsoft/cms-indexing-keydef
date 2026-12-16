@@ -20,7 +20,7 @@ import java.io.InputStream;
 import java.util.Locale;
 import java.util.Set;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.tika.exception.TikaException;
 import org.apache.tika.metadata.Metadata;

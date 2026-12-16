@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file original="labels" datatype="plaintext" source-language="en" target-language="sv">
+        <body>
+            <group id="group">
+                <trans-unit id="label">
+                    <source>Base label</source>
+                    <target>Svensk text</target>
+                </trans-unit>
+            </group>
+        </body>
+    </file>
+</xliff>
